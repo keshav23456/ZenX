@@ -118,7 +118,7 @@ export default function Testimonials() {
 
           {/* Featured Stripe Card */}
           <div className='lg:row-span-2'>
-            <Card className="p-8 h-full bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg border-0 rounded-xl h-full">
+            <Card className="p-8 h-full bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg border-0 rounded-xl">
               <div className="mb-8">
                 <span className="text-2xl font-bold">stripe</span>
               </div>

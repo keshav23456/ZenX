@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
+import { TextHoverEffect } from "./ui/text-hover-effect";
 
 const Footer: React.FC = () => {
   return (
@@ -12,17 +13,18 @@ const Footer: React.FC = () => {
       </style>
 
       {/* Huge ZENTRY Text */}
-      <div className="flex justify-center items-center">
+      {/* <div className="flex justify-center items-center">
         <h1
-          className="pt-0 mb-30 text-[50vw] md:text-[30vw] font-extrabold tracking-tighter leading-none text-transparent text-white"
+          className="pt-0 mb-30 text-[50vw] md:text-[30vw] font-extrabold tracking-tighter leading-none text-white"
           style={{
             fontFamily: "'Bebas Neue', sans-serif",
             lineHeight: "0.9",
           }}
         >
-          ZENX
+        ZENX
         </h1>
-      </div>
+      </div> */}
+          <TextHoverEffect text="ZENX" />
 
       {/* Footer Section */}
       <footer
