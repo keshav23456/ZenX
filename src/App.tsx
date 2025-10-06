@@ -8,7 +8,7 @@ import {Middle} from './components/Middle'
 import { FloatingDock } from './components/ui/floating-dock'
 
 
-import { HomeIcon, User, Settings, Mail, Phone } from 'lucide-react'
+import { HomeIcon, User, Settings, Mail } from 'lucide-react'
 function App() {
   return (
       <div className="min-h-screen bg-gray-50 relative">
