@@ -162,7 +162,7 @@ export function Hero({ logoUrl = "" }) {
 
             {/* Hero Image */}
             <img 
-              src="img/bg-image.png" 
+              src="https://res.cloudinary.com/dhckg4kuj/image/upload/v1761069854/bg-image_jruika.png" 
               alt="Cloud Services" 
               className="w-full my-auto animate-slideInRight
                        max-lg:px-[10%] max-[450px]:px-0"
