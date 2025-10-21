@@ -120,7 +120,7 @@
 //   );
 // }
 
-import React from 'react';
+
 import { BackgroundRippleEffect } from "./ui/background-ripple-effect";
 
 export function Hero({ logoUrl = "" }) {
