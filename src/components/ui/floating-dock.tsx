@@ -16,7 +16,12 @@ export const FloatingDock = ({
   desktopClassName,
   mobileClassName,
 }: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
+  items: { 
+    title: string; 
+    icon: React.ReactNode; 
+    href: string;
+    onClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  }[];
   desktopClassName?: string;
   mobileClassName?: string;
 }) => {
@@ -32,7 +37,12 @@ const FloatingDockMobile = ({
   items,
   className,
 }: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
+  items: { 
+    title: string; 
+    icon: React.ReactNode; 
+    href: string;
+    onClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  }[];
   className?: string;
 }) => {
   const [open, setOpen] = useState(false);
@@ -61,6 +71,10 @@ const FloatingDockMobile = ({
               >
                 <a
                   href={item.href}
+                  onClick={(e) => {
+                    if (item.onClick) item.onClick(e, item.href);
+                    setOpen(false);
+                  }}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-700 text-white"
                 >
                   <div className="h-5 w-5">{item.icon}</div>
@@ -84,7 +98,12 @@ const FloatingDockDesktop = ({
   items,
   className,
 }: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
+  items: { 
+    title: string; 
+    icon: React.ReactNode; 
+    href: string;
+    onClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+  }[];
   className?: string;
 }) => {
   let mouseX = useMotionValue(Infinity);
@@ -111,11 +130,13 @@ function IconContainer({
   title,
   icon,
   href,
+  onClick,
 }: {
   mouseX: MotionValue;
   title: string;
   icon: React.ReactNode;
   href: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -124,7 +145,6 @@ function IconContainer({
     return val - bounds.x - bounds.width / 2;
   });
 
-  // Magnification transform range (more subtle)
   const widthTransform = useTransform(distance, [-120, 0, 120], [48, 72, 48]);
   const heightTransform = useTransform(distance, [-120, 0, 120], [48, 72, 48]);
 
@@ -156,7 +176,10 @@ function IconContainer({
   const [hovered, setHovered] = useState(false);
 
   return (
-    <a href={href}>
+    <a 
+      href={href}
+      onClick={(e) => onClick && onClick(e, href)}
+    >
       <motion.div
         ref={ref}
         style={{ width, height }}

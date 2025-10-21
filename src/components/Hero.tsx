@@ -125,7 +125,7 @@ import { BackgroundRippleEffect } from "./ui/background-ripple-effect";
 
 export function Hero({ logoUrl = "" }) {
   return (
-    <div className="relative min-h-screen bg-[#F1F3F5] overflow-hidden">
+<div className="relative h-[70vh] min-h-[900px] bg-[#F1F3F5] overflow-hidden">
       <BackgroundRippleEffect />
       
       <main className="relative z-10">
